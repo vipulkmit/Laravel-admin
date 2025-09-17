@@ -1,0 +1,19 @@
+[
+  {
+    "resourceSizes": [],
+    "timings": [
+      {
+        "metric": "largest-contentful-paint",
+        "budget": 483
+      },
+      {
+        "metric": "max-potential-fid",
+        "budget": 58
+      },
+      {
+        "metric": "cumulative-layout-shift",
+        "budget": 0.1
+      }
+    ]
+  }
+]
