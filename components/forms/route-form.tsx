@@ -412,6 +412,10 @@ export const RouteForm: React.FC<ProductFormProps> = ({
                   )}
                 />
 
+
+              </div>
+
+              <div className="md:grid md:grid-cols-3 gap-2 lg:gap-8  mb-[15px]">
                 <FormField
                   control={form.control}
                   name="distance"
@@ -435,9 +439,6 @@ export const RouteForm: React.FC<ProductFormProps> = ({
                     </FormItem>
                   )}
                 />
-              </div>
-
-              <div className="md:grid md:grid-cols-3 gap-2 lg:gap-8  mb-[15px]">
                 <FormField
                   control={form.control}
                   name="totalAscent"
@@ -445,7 +446,7 @@ export const RouteForm: React.FC<ProductFormProps> = ({
                     <FormItem>
                       <FormLabel>
                         Total Ascent (M){" "}
-                        {/* <sup className="text-destructive">*</sup> */}
+
                       </FormLabel>
                       <FormControl>
                         <Input
@@ -454,6 +455,27 @@ export const RouteForm: React.FC<ProductFormProps> = ({
                           onKeyDown={(e: any) => handleOnlyNumbersEnter(e)}
                           placeholder="Ascent"
                           {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="heightPoint"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>
+                        Highest Point (M){" "}
+                      </FormLabel>
+                      <FormControl>
+                        <Input
+                          disabled={loading}
+                          placeholder="Highest point"
+                          {...field}
+                          onKeyDown={(e: any) => handleOnlyNumbersEnter(e)}
+                          autoComplete="off"
                         />
                       </FormControl>
                       <FormMessage />
@@ -486,7 +508,7 @@ export const RouteForm: React.FC<ProductFormProps> = ({
                     <FormItem>
                       <FormLabel>
                         Single Track (%){" "}
-                        {/* <sup className="text-destructive">*</sup> */}
+
                       </FormLabel>
                       <FormControl>
                         <Input
@@ -499,6 +521,97 @@ export const RouteForm: React.FC<ProductFormProps> = ({
                     </FormItem>
                   )}
                 />
+
+              </div>
+              <div className="md:grid md:grid-cols-3 gap-2 lg:gap-8 mb-[15px]">
+                <FormField
+                  name="estimatedDays"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>
+                        Estimated Days{" "}
+                      </FormLabel>
+                      <FormControl>
+                        <Input
+                          disabled={loading}
+                          placeholder="Estimated Days"
+                          {...field}
+                          onKeyDown={(e: any) => handleOnlyNumbersEnter(e)}
+                          autoComplete="off"
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
+
+              <div className="md:grid md:grid-cols-3 gap-2 lg:gap-8 mb-[15px]">
+                <FormField
+                  control={form.control}
+                  name="resupply"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>
+                        Resupply
+                      </FormLabel>
+                      <FormControl>
+                        <Input
+                          disabled={loading}
+                          placeholder="Resupply"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="climbingDifficulty"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>
+                        Climbing Difficulty{" "}
+
+                      </FormLabel>
+                      <FormControl>
+                        <Input
+                          disabled={loading}
+                          placeholder="Climbing Difficulty"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+
+                <FormField
+                  name="technicalDifficulty"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>
+                        Technical Difficulty{" "}
+
+                      </FormLabel>
+                      <FormControl>
+                        <Input
+                          disabled={loading}
+                          placeholder="Technical Difficulty"
+                          {...field}
+                          onKeyDown={(e: any) => handleOnlyNumbersEnter(e)}
+                          autoComplete="off"
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+
               </div>
 
               <div className="md:grid md:grid-cols-3 gap-2 lg:gap-8 mb-[15px]">
@@ -523,114 +636,8 @@ export const RouteForm: React.FC<ProductFormProps> = ({
                     </FormItem>
                   )}
                 />
-                <FormField
-                  control={form.control}
-                  name="heightPoint"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>
-                        Highest Point (M){" "}
-                      </FormLabel>
-                      <FormControl>
-                        <Input
-                          disabled={loading}
-                          placeholder="Highest point"
-                          {...field}
-                          onKeyDown={(e: any) => handleOnlyNumbersEnter(e)}
-                          autoComplete="off"
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="resupply"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>
-                        Resupply
-                      </FormLabel>
-                      <FormControl>
-                        <Input
-                          disabled={loading}
-                          placeholder="Resupply"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
-
-              <div className="md:grid md:grid-cols-3 gap-2 lg:gap-8 mb-[15px]">
-                <FormField
-                  control={form.control}
-                  name="climbingDifficulty"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>
-                        Climbing Difficulty{" "}
-                        {/* <sup className="text-destructive">*</sup> */}
-                      </FormLabel>
-                      <FormControl>
-                        <Input
-                          disabled={loading}
-                          placeholder="Climbing Difficulty"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
 
 
-                <FormField
-                  name="technicalDifficulty"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>
-                        Technical Difficulty{" "}
-                        {/* <sup className="text-destructive">*</sup> */}
-                      </FormLabel>
-                      <FormControl>
-                        <Input
-                          disabled={loading}
-                          placeholder="Technical Difficulty"
-                          {...field}
-                          onKeyDown={(e: any) => handleOnlyNumbersEnter(e)}
-                          autoComplete="off"
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  name="estimatedDays"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>
-                        Esimated Days{" "}
-                        {/* <sup className="text-destructive">*</sup> */}
-                      </FormLabel>
-                      <FormControl>
-                        <Input
-                          disabled={loading}
-                          placeholder="Esimated Days"
-                          {...field}
-                          onKeyDown={(e: any) => handleOnlyNumbersEnter(e)}
-                          autoComplete="off"
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
               </div>
               <div className="md:grid md:grid-cols-3 gap-2 lg:gap-8  mb-[15px]">
 
@@ -695,7 +702,7 @@ export const RouteForm: React.FC<ProductFormProps> = ({
                       <FormItem>
                         <FormLabel>
                           Creator Information{" "}
-                          {/* <sup className="text-destructive">*</sup> */}
+
                         </FormLabel>
                         <FormControl>
                           <Textarea
@@ -772,7 +779,7 @@ export const RouteForm: React.FC<ProductFormProps> = ({
                     <FormItem>
                       <FormLabel>
                         Short Description{" "}
-                        {/* <sup className="text-destructive">*</sup> */}
+
                       </FormLabel>
                       <FormControl>
                         <Textarea
@@ -819,8 +826,8 @@ export const RouteForm: React.FC<ProductFormProps> = ({
           >
             {loading ? <SpinnerLoader /> : action}
           </Button>
-        </form >
-      </Form >
+        </form>
+      </Form>
     </>
   );
 };
