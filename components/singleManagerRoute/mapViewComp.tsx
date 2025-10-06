@@ -28,11 +28,11 @@ const Map = ({ routeId }: { routeId: string }) => {
 
     const fetchData = async () => {
       if (!routeId) return;
-      
+
       try {
         setIsLoading(true);
         const response = await getRouteManagerData(`/route-manager/tracking-route/${routeId}`);
-        
+
         if (isMounted) {
           if (response?.status === 200) {
             setRoute(response?.data);
@@ -96,24 +96,23 @@ const Map = ({ routeId }: { routeId: string }) => {
   return (
     <>
       <div className="relative overflow-auto">
-          <div
-            className={`bg-cover h-[46vh] md:h-[80vh] `}
-            style={{
-              backgroundImage: `url(${
-                route?.isOpenRoute
-                  ? "/assets/logo.png"
-                  : route?.sliderUrls[0]?.includes("amazonaws") ? route?.sliderUrls[0] : "/assets/logo.png"
+        <div
+          className={`bg-cover h-[46vh] md:h-[80vh] `}
+          style={{
+            backgroundImage: `url(${route?.isOpenRoute
+                ? "/assets/logo.png"
+                : route?.sliderUrls[0]?.includes("amazonaws") ? route?.sliderUrls[0] : "/assets/logo.png"
               })`,
-              backgroundPosition: "center",
-            }}
-          ></div>
-          {/* Optional: Add overlay text directly inside this div */}
-          <div
-            className="absolute container bottom-4 md:bottom-9 lg:ml-4 text-3xl md:text-6xl text-white font-bold drop-shadow-2xl"
-            style={{ textShadow: "black 1px 1px 30px" }}
-          >
-            {route?.isOpenRoute ? "Free route" : route?.name || "Default Name"}
-          </div>
+            backgroundPosition: "center",
+          }}
+        ></div>
+        {/* Optional: Add overlay text directly inside this div */}
+        <div
+          className="absolute container bottom-4 md:bottom-9 lg:ml-4 text-3xl md:text-6xl text-white font-bold drop-shadow-2xl"
+          style={{ textShadow: "black 1px 1px 30px" }}
+        >
+          {route?.isOpenRoute ? "Free route" : route?.name || "Default Name"}
+        </div>
       </div>
 
       <div className="relative mb-8 md:mb-16">
@@ -137,47 +136,44 @@ const Map = ({ routeId }: { routeId: string }) => {
                     },
                     {
                       label: "Unpaved",
-                      value: route?.unplaved ? `${route?.isOpenRoute ? "0" : route?.unplaved} %`: "N/A",
+                      value: route?.unplaved ? `${route?.isOpenRoute ? "0" : route?.unplaved} %` : "N/A",
                       icon: <Route className="w-6 h-6" />,
                     },
                     {
                       label: "Single Track",
                       value: route?.singleTrack ? (
                         route?.isOpenRoute ? "0" : route?.singleTrack
-                      ).toString().toUpperCase() === "NA" || 
-                        (route?.singleTrack.toString().toUpperCase() === "N/A") || 
+                      ).toString().toUpperCase() === "NA" ||
+                        (route?.singleTrack.toString().toUpperCase() === "N/A") ||
                         (route?.singleTrack.toString().toUpperCase() === "n/a")
-                        ? "N/A" 
+                        ? "N/A"
                         : `${route?.singleTrack} %`
-                      : "N/A",                    
+                        : "N/A",
                       icon: <TrainTrack className="w-6 h-6" />,
                     },
-                    {
-                      label: "Average Time",
-                      value: route?.averageTime ? `${
-                        route?.isOpenRoute ? "0" : route?.averageTime
-                      } Days` : "N/A",
-                      icon: <Activity className="w-6 h-6" />,
-                    },
+                    // {
+                    //   label: "Average Time",
+                    //   value: route?.averageTime ? `${
+                    //     route?.isOpenRoute ? "0" : route?.averageTime
+                    //   } Days` : "N/A",
+                    //   icon: <Activity className="w-6 h-6" />,
+                    // },
                     {
                       label: "Estimated Days",
-                      value: route?.estimatedDays ? `${
-                        route?.isOpenRoute ? "0" : route?.estimatedDays
-                      } Days` : "N/A",
+                      value: route?.estimatedDays ? `${route?.isOpenRoute ? "0" : route?.estimatedDays
+                        } Days` : "N/A",
                       icon: <CalendarDays className="w-6 h-6" />,
                     },
                     {
                       label: "Total Ascent",
-                      value: route?.totalAscent ? `${
-                        route?.isOpenRoute ? "0" : route?.totalAscent
-                      } M` : "N/A",
+                      value: route?.totalAscent ? `${route?.isOpenRoute ? "0" : route?.totalAscent
+                        } M` : "N/A",
                       icon: <TrendingUp className="w-6 h-6" />,
                     },
                     {
                       label: "Highest Point",
-                      value: route?.heightPoint ? `${
-                        route?.isOpenRoute ? "0" : route?.heightPoint
-                      } M` : "N/A",
+                      value: route?.heightPoint ? `${route?.isOpenRoute ? "0" : route?.heightPoint
+                        } M` : "N/A",
                       icon: <Mountain className="w-6 h-6" />,
                     },
                     {
@@ -194,7 +190,7 @@ const Map = ({ routeId }: { routeId: string }) => {
                       label: "Climbing Difficulty",
                       value: route?.climbingDifficulty ? `${route?.isOpenRoute
                         ? "N/A"
-                        : route?.climbingDifficulty }` : "N/A",
+                        : route?.climbingDifficulty}` : "N/A",
                       icon: <BadgeAlert className="w-6 h-6" />,
                     },
                     {
@@ -241,8 +237,8 @@ const Map = ({ routeId }: { routeId: string }) => {
                         route?.isOpenRoute
                           ? `/userplaceholder.jpeg`
                           : route?.creatorPicture?.includes("amazonaws") ? route?.creatorPicture : `/userplaceholder.jpeg`
-                        }
-                        onError={(e: any) => e.target.src = "/userplaceholder.jpeg"}
+                      }
+                      onError={(e: any) => e.target.src = "/userplaceholder.jpeg"}
                       alt="Creator Picture"
                       width={150}
                       height={150}
@@ -266,7 +262,7 @@ const Map = ({ routeId }: { routeId: string }) => {
       </div>
 
       <div className="flex justify-center items-center w-full flex-col">
-      <div className="text-justify w-[70%] my-8 pl-4 py-2 md:pt-0 border-[#e03973] border-l-4 ">
+        <div className="text-justify w-[70%] my-8 pl-4 py-2 md:pt-0 border-[#e03973] border-l-4 ">
           {route?.isOpenRoute ? "" : route?.shortDescription}
         </div>
         {!route?.isOpenRoute && (
@@ -277,7 +273,7 @@ const Map = ({ routeId }: { routeId: string }) => {
       </div>
       {!route?.isOpenRoute && <div className="lg:container relative pb-8">
         <div className="ribbon mx-auto ">Image Gallery</div>
-         <Carousel slides={route?.sliderUrls} />
+        <Carousel slides={route?.sliderUrls} />
       </div>}
       <div className="lg:container pb-8 h-full">
         <ManagerWayPointClient routeId={routeId} />
