@@ -34,7 +34,7 @@ export default function AuthenticationPage() {
           "absolute right-4 hidden top-4 md:right-8 md:top-8"
         )}
       >
-        Login 1234567
+        Login 1234
       </Link>
       <div
         className="relative h-full flex-col bg-muted p-10 text-white dark:border-r hidden lg:flex "
