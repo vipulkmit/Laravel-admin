@@ -65,7 +65,7 @@ export default function AuthenticationPage() {
           <div className="flex flex-col space-y-2 text-center">
             <h1 className="text-2xl font-semibold tracking-tight">Sign In</h1>
             <p className="text-sm text-muted-foreground">
-              Enter your Email and Password below to Sign in to your account 123
+              Enter your Email and Password below to Sign in to your account 123678
             </p>
           </div>
           <UserAuthForm />
