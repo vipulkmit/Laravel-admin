@@ -34,7 +34,7 @@ export default function AuthenticationPage() {
           "absolute right-4 hidden top-4 md:right-8 md:top-8"
         )}
       >
-        Login
+        Login 1234567
       </Link>
       <div
         className="relative h-full flex-col bg-muted p-10 text-white dark:border-r hidden lg:flex "
@@ -46,9 +46,9 @@ export default function AuthenticationPage() {
       >
         <Image className="absolute h-full flex-col bg-muted p-10 text-white dark:border-r lg:flex
         transition-opacity duration-1000"
-        
+
           src={signInImages[currentSlide]} alt="okok" width={500} height={800} id="background-image-auth" style={{
-          }}/>
+          }} />
         {/* <div className="absolute inset-0 opacity-50" /> */}
         <Image
           src="/assets/logo.svg"
@@ -57,7 +57,7 @@ export default function AuthenticationPage() {
           height={100}
           priority
           className="absolute top-[50%] left-[50%]"
-          style={{ transform: "translate(-50%,-50%)", width:"90%" }}
+          style={{ transform: "translate(-50%,-50%)", width: "90%" }}
         />
       </div>
       <div className="p-4 lg:p-8 h-full flex items-center">
