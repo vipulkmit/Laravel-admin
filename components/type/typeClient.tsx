@@ -9,6 +9,8 @@ import { DataTable } from "../ui/data-table";
 import { getData } from "@/apiConfig/interceptors";
 import { TypeState, useTypeStore } from "@/lib/store";
 import { columns } from "../tables/type-table/columns";
+import { Input } from "@/components/ui/input";
+import Image from "next/image";
 
 const TypeClient = () => {
   const router = useRouter();
@@ -19,12 +21,14 @@ const TypeClient = () => {
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(100);
   const [totalRecords, setTotalRecords] = useState(0);
+  const [searchValue, setSearchValue] = useState("");
   const totalPages = Math.ceil(totalRecords / limit);
   const [loading, setLoading] = useState(true);
 
   async function fetchData() {
     try {
-      const result = await getData(`/admin/way-types/all?limit=${limit}&page=${page}`);
+      const searchParam = searchValue ? `&search=${encodeURIComponent(searchValue)}` : '';
+      const result = await getData(`/admin/way-types/all?limit=${limit}&page=${page}${searchParam}`);
       if (result.data.status === 200) {
         getType(result?.data?.data);
         setTotalRecords(result?.data?.data?.total);
@@ -32,6 +36,7 @@ const TypeClient = () => {
       } else if (result?.data?.status === 400) {
         getType([]);
         setTotalRecords(0);
+        setLoading(false)
       }
     } catch (error) {
       console.log("error >>>", error);
@@ -39,15 +44,21 @@ const TypeClient = () => {
     }
   }
 
-  useEffect(() => {   
+  useEffect(() => {
     fetchData();
-  }, [limit, page]);
+  }, [limit, page, searchValue]);
 
   useEffect(() => {
     if (limit) {
       setPage(1)
     }
   }, [limit])
+
+  useEffect(() => {
+    if (searchValue !== undefined) {
+      setPage(1)
+    }
+  }, [searchValue])
 
 
   const handleNextPage = () => {
@@ -63,12 +74,22 @@ const TypeClient = () => {
   };
 
   const handleLimitChange = (limit: any) => setLimit(limit);
- 
+
+  const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const { value } = event.target;
+    if (value.startsWith(' ')) {
+      setSearchValue(value.trimStart());
+    } else {
+      setSearchValue(value);
+    }
+    setPage(1)
+  };
+
   return (
     <>
-       <div className="flex items-start justify-between">
+      <div className="flex items-start justify-between">
         <Heading
-          title={`Types (${types?.total ? types?.total : 0})`}
+          title={`Types (${totalRecords})`}
           description="Manage types"
         />
         <Button
@@ -79,9 +100,28 @@ const TypeClient = () => {
         </Button>
       </div>
       <Separator />
-      <DataTable 
-        searchKey="name" 
-        columns={columns} 
+      <div className="relative w-full lg:w-[30%] mt-4">
+        <Input
+          placeholder="Search types"
+          value={searchValue}
+          onChange={handleSearchChange}
+          className="w-[100%] pr-8"
+          type="text"
+        />
+        <Image
+          src="/assets/search.svg"
+          alt="search"
+          height={0}
+          width={0}
+          className="absolute right-2 top-2 w-auto h-[55%]"
+          style={{
+            filter: "brightness(0) saturate(100%) invert(51%) sepia(8%) saturate(8%) hue-rotate(326deg) brightness(97%) contrast(88%)"
+          }}
+        />
+      </div>
+      <DataTable
+        searchKey="name"
+        columns={columns}
         data={types?.wayTypes || []}
         handleLimitChange={handleLimitChange}
         totalPages={totalPages}

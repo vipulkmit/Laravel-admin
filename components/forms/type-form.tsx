@@ -25,12 +25,19 @@ import { Separator } from "@/components/ui/separator";
 import { Heading } from "@/components/ui/heading";
 import { useToast } from "@/components/ui/use-toast";
 import { getData, patchData, postData } from "@/apiConfig/interceptors";
-import { Pencil, Plus, Loader } from "lucide-react";
+import { Pencil, Plus, Loader, X } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
 
 const formSchema = z.object({
   name: z.string().min(1, { message: "Please enter Type name" }),
   wayCategoriesId: z.string().min(1, { message: "Please enter Way Categories Id" }),
   iconUrl: z.string().nullable().optional(),
+  definition: z.string().nullable().optional(),
+  commonUses: z.string().nullable().optional(),
+  keyTraits: z.array(z.string()).default([]),
+  descriptionTitle: z.string().default(""),
+  isEyeIcon: z.boolean().default(false),
 });
 
 type ProductFormValues = z.infer<typeof formSchema>;
@@ -53,6 +60,7 @@ export const TypeForm: React.FC<ProductFormProps> = ({
   const [fullImageUrl, setFullImageUrl] = useState("");
   const [imageUploading, setImageUploading] = useState(false);
   const [isImageChanged, setIsImageChanged] = useState(false);
+  const [tagInput, setTagInput] = useState("");
 
   const title = id ? "Update type" : "Create type";
   const description = id ? "Edit a type" : "Add a new type";
@@ -92,6 +100,11 @@ export const TypeForm: React.FC<ProductFormProps> = ({
       setSelectedCategoryId(typeData?.wayCategories?.id)
       setImgUrl(typeData?.iconUrl)
       setFullImageUrl(typeData?.iconUrl)
+      form.setValue("definition", typeData?.definition || null)
+      form.setValue("commonUses", typeData?.commonUses || null)
+      form.setValue("keyTraits", typeData?.keyTraits || [])
+      form.setValue("descriptionTitle", typeData?.descriptionTitle || "")
+      form.setValue("isEyeIcon", typeData?.isEyeIcon || false)
     }
   }, [typeData])
 
@@ -132,6 +145,11 @@ export const TypeForm: React.FC<ProductFormProps> = ({
   const defaultValues = {
     name: "",
     wayCategoriesId: "",
+    definition: null,
+    commonUses: null,
+    keyTraits: [],
+    descriptionTitle: "",
+    isEyeIcon: false,
   };
 
   const form = useForm<ProductFormValues>({
@@ -146,6 +164,11 @@ export const TypeForm: React.FC<ProductFormProps> = ({
       const payload = {
         name: data.name,
         wayCategoriesId: data.wayCategoriesId,
+        definition: data.definition,
+        commonUses: data.commonUses,
+        keyTraits: data.keyTraits,
+        descriptionTitle: data.descriptionTitle,
+        isEyeIcon: data.isEyeIcon,
         ...(isImageChanged && imgUrl ? { iconUrl: imgUrl } : {})
       };
 
@@ -181,6 +204,11 @@ export const TypeForm: React.FC<ProductFormProps> = ({
     if (typeData) {
       form.setValue("name", typeData?.name);
       form.setValue("wayCategoriesId", typeData?.wayCategoriesId);
+      form.setValue("definition", typeData?.definition || null);
+      form.setValue("commonUses", typeData?.commonUses || null);
+      form.setValue("keyTraits", typeData?.keyTraits || []);
+      form.setValue("descriptionTitle", typeData?.descriptionTitle || "");
+      form.setValue("isEyeIcon", typeData?.isEyeIcon || false);
     }
   }, [typeData, form]);
   return (
@@ -292,6 +320,119 @@ export const TypeForm: React.FC<ProductFormProps> = ({
                       </SelectContent>
                     </Select>
                     <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+            <div className="w-full ">
+              <FormField
+                control={form.control}
+                name="definition"
+                render={({ field }) => (
+                  <FormItem className="flex flex-col">
+                    <FormLabel>Definition</FormLabel>
+                    <FormControl>
+                      <Input className="mt-2" disabled={loading} placeholder="Enter definition" {...field} value={field.value || ""} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+            <div className="w-full ">
+              <FormField
+                control={form.control}
+                name="commonUses"
+                render={({ field }) => (
+                  <FormItem className="flex flex-col">
+                    <FormLabel>Common Uses</FormLabel>
+                    <FormControl>
+                      <Input className="mt-2" disabled={loading} placeholder="Enter common uses" {...field} value={field.value || ""} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+            <div className="w-full ">
+              <FormField
+                control={form.control}
+                name="keyTraits"
+                render={({ field }) => (
+                  <FormItem className="flex flex-col">
+                    <FormLabel>Key Traits</FormLabel>
+                    <FormControl>
+                      <div className="mt-2">
+                        <div className="flex flex-wrap gap-2 mb-2 min-h-[42px] p-2 border rounded-md">
+                          {field.value && field.value.length > 0 ? (
+                            field.value.map((trait, index) => (
+                              <Badge key={index} variant="secondary" className="flex items-center gap-1">
+                                {trait}
+                                <X
+                                  className="h-3 w-3 cursor-pointer hover:text-red-500"
+                                  onClick={() => {
+                                    const newTraits = field.value.filter((_, i) => i !== index);
+                                    field.onChange(newTraits);
+                                  }}
+                                />
+                              </Badge>
+                            ))
+                          ) : (
+                            <span className="text-gray-500 text-sm">No traits added yet</span>
+                          )}
+                        </div>
+                        <Input
+                          disabled={loading}
+                          placeholder="Type and press Enter to add a trait"
+                          value={tagInput}
+                          onChange={(e) => setTagInput(e.target.value)}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" && tagInput.trim()) {
+                              e.preventDefault();
+                              const newTraits = [...(field.value || []), tagInput.trim()];
+                              field.onChange(newTraits);
+                              setTagInput("");
+                            }
+                          }}
+                        />
+                      </div>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+            <div className="w-full ">
+              <FormField
+                control={form.control}
+                name="descriptionTitle"
+                render={({ field }) => (
+                  <FormItem className="flex flex-col">
+                    <FormLabel>Description Title</FormLabel>
+                    <FormControl>
+                      <Input className="mt-2" disabled={loading} placeholder="Enter description title" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+            <div className="w-full ">
+              <FormField
+                control={form.control}
+                name="isEyeIcon"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
+                    <div className="space-y-0.5">
+                      <FormLabel className="text-base">Eye Icon</FormLabel>
+                    </div>
+                    <FormControl>
+                      <Switch
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                        disabled={loading}
+                      />
+                    </FormControl>
                   </FormItem>
                 )}
               />
