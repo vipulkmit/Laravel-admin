@@ -164,6 +164,12 @@ export const navItems: NavItem[] = [
     label: "Airlines",
   },
   {
+    title: "Credits",
+    href: "/dashboard/credits",
+    icon: "help",
+    label: "Credits",
+  },
+  {
     title: "Logout",
     // href: "/",
     icon: "login",

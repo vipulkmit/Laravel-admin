@@ -44,7 +44,8 @@ interface DataTableProps<UserData, TValue> {
   setPage: any;
   hidePagination?: any;
   loading?: any;
-  dataLength?: any
+  dataLength?: any;
+  noResultsMessage?: string;
 }
 
 export function DataTable<UserData, TValue>({
@@ -60,6 +61,7 @@ export function DataTable<UserData, TValue>({
   hidePagination,
   loading,
   dataLength,
+  noResultsMessage = "No results.",
 }: DataTableProps<UserData, TValue>) {
   const [selected, setSelected] = useState("")
   const filteredData = useMemo(() => {
@@ -214,7 +216,7 @@ export function DataTable<UserData, TValue>({
                     colSpan={columns.length * 2}
                     className="h-96 text-center"
                   >
-                    No results.
+                    {noResultsMessage}
                   </TableCell>
                 </TableRow>
               )}
